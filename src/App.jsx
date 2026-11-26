@@ -831,7 +831,7 @@ export default function App() {
         </>
       )}
 
-      {/* SECCIÓN 2: EMPRENDIMIENTOS SUSTENTABLES */}
+      {/* SECCIÓN 2: EMPRENDIMIENTOS SUSTENTABLES (DISEÑO FICHA CON LOGO Y DESCRIPCIÓN) */}
       {seccionActiva === 'emprendimientos' && (
         <section style={{ marginBottom: '28px' }}>
           <div className="info-accent-box">
@@ -866,50 +866,67 @@ export default function App() {
             </div>
           ) : (
             <div className="grid-org">
-              {emprendimientosFiltrados.map((emp) => (
-                <div className="card" key={emp.id}>
-                  <div className="card-banner banner-compostaje">
-                    {emp.imagen_url && (
-                      <img src={emp.imagen_url} className="banner-img" alt={emp.nombre} />
-                    )}
-                    <i className="fa-solid fa-store banner-vector-icon"></i>
-                  </div>
-                  <div className="card-header">
-                    <div className="header-title-wrapper">
-                      <h3>{emp.nombre}</h3>
-                      <span className="category-badge badge-compostaje">{emp.rubro}</span>
+              {emprendimientosFiltrados.map((emp) => {
+                const telLimpio = emp.whatsapp
+                  ? emp.whatsapp.replace(/\D/g, '').replace(/^(549|54)/, '')
+                  : '';
+                const mensajeWa = encodeURIComponent(
+                  `¡Hola! Vi tu emprendimiento (${emp.nombre}) en BariRecicla y te quería consultar...`
+                );
+
+                return (
+                  <div className="card card-emprendimiento" key={emp.id}>
+                    <div className="emp-card-header">
+                      <div className="emp-logo-box">
+                        <img
+                          src={emp.imagen_url || '/img/baritoxico-logo.webp'}
+                          alt={`Logo ${emp.nombre}`}
+                          className="emp-logo-img"
+                          onError={(e) => {
+                            e.currentTarget.src = '/img/baritoxico-logo.webp';
+                          }}
+                        />
+                      </div>
+                      <div className="emp-header-info">
+                        <h3>{emp.nombre}</h3>
+                        <span className="category-badge badge-compostaje">{emp.rubro}</span>
+                        <p className="emp-barrio">
+                          <i className="fa-solid fa-location-dot"></i> {emp.barrio}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="card-body">
-                    <p className="info-p">{emp.descripcion}</p>
-                    <p className="info-p">
-                      <i className="fa-solid fa-location-dot"></i> {emp.barrio}
-                    </p>
-                    {emp.whatsapp && (
-                      <p className="info-p">
+
+                    <div className="emp-card-desc">
+                      <p>{emp.descripcion}</p>
+                    </div>
+
+                    <div className="emp-card-footer">
+                      {emp.whatsapp && (
+                        <p className="info-p">
+                          <a
+                            href={`https://wa.me/549${telLimpio}?text=${mensajeWa}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="whatsapp-link"
+                          >
+                            <i className="fa-brands fa-whatsapp"></i> {emp.whatsapp}
+                          </a>
+                        </p>
+                      )}
+                      {emp.instagram && (
                         <a
-                          href={`https://wa.me/549${emp.whatsapp.replace(/\D/g, '')}`}
+                          href={`https://www.instagram.com/${emp.instagram.replace('@', '')}/`}
                           target="_blank"
                           rel="noreferrer"
-                          className="whatsapp-link"
+                          className="info-link instagram-link"
                         >
-                          <i className="fa-brands fa-whatsapp"></i> {emp.whatsapp}
+                          <i className="fa-brands fa-instagram"></i> @{emp.instagram.replace('@', '')}
                         </a>
-                      </p>
-                    )}
-                    {emp.instagram && (
-                      <a
-                        href={`https://www.instagram.com/${emp.instagram.replace('@', '')}/`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="info-link instagram-link"
-                      >
-                        <i className="fa-brands fa-instagram"></i> @{emp.instagram.replace('@', '')}
-                      </a>
-                    )}
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>
@@ -1115,7 +1132,7 @@ export default function App() {
             <div className="grid-org">
               {donacionesFiltradas.map((item) => {
                 const esDono = item.tipo === 'dono';
-                const telLimpio = item.whatsapp.replace(/\D/g, '');
+                const telLimpio = item.whatsapp.replace(/\D/g, '').replace(/^(549|54)/, '');
                 const mensajeWa = encodeURIComponent(
                   `Hola! Vi tu aviso en BariRecicla (${esDono ? 'Dono' : 'Busco'}): "${item.titulo}".`
                 );
@@ -1229,7 +1246,16 @@ export default function App() {
         </div>
 
         <p className="footer-copy">
-          San Carlos de Bariloche - 2026 ·{' '}
+          Desarrollado por{' '}
+          <a
+            href="https://www.instagram.com/argos.brc/"
+            target="_blank"
+            rel="noreferrer"
+            className="footer-credit-link"
+          >
+            Argos IT
+          </a>{' '}
+          · San Carlos de Bariloche - 2026 ·{' '}
           <a
             href="/admin"
             style={{

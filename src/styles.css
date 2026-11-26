@@ -142,7 +142,6 @@ body {
     box-shadow: 0 4px 14px rgba(45, 106, 79, 0.3);
     position: relative;
     overflow: hidden;
-    /* Mantiene la luz dentro de los bordes del botón */
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -244,7 +243,7 @@ body {
 }
 
 /* =========================================================================
-   5. BUSCADOR Y BOTONES DE FILTRO PREMIUM (Actualizado con Sticky)
+   5. BUSCADOR Y BOTONES DE FILTRO PREMIUM
    ========================================================================= */
 .search-filter-container {
     margin-bottom: 35px;
@@ -281,7 +280,6 @@ body {
     flex-wrap: wrap;
 }
 
-/* Botones de Filtro más amplios (Touch Targets) */
 .btn-filter {
     background: rgba(255, 255, 255, 0.5);
     color: #4a5568;
@@ -289,12 +287,10 @@ body {
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     padding: 14px 26px;
-    /* Aumentamos de 10px a 14px arriba y abajo */
     border-radius: 50px;
     cursor: pointer;
     font-weight: 600;
     font-size: 0.95rem;
-    /* Un pelín más grande la letra */
     font-family: var(--fuente-moderna);
     box-shadow: var(--shadow-sm);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -310,7 +306,6 @@ body {
     box-shadow: var(--shadow-md);
 }
 
-/* Botón 'Todo' -> Azul Petróleo / Grafito Neutro */
 .btn-filter:nth-child(1).active {
     background: #264653;
     color: var(--blanco);
@@ -318,7 +313,6 @@ body {
     box-shadow: 0 8px 20px rgba(38, 70, 83, 0.28);
 }
 
-/* Botón 'Reciclables' -> Verde Esmeralda Vivo */
 .btn-filter:nth-child(2).active {
     background: #2d6a4f;
     color: var(--blanco);
@@ -326,7 +320,6 @@ body {
     box-shadow: 0 8px 20px rgba(45, 106, 79, 0.28);
 }
 
-/* Botón 'Compost' -> Tono Tierra Cálido Orgánico */
 .btn-filter:nth-child(3).active {
     background: #8b5e34;
     color: var(--blanco);
@@ -334,7 +327,6 @@ body {
     box-shadow: 0 8px 20px rgba(139, 94, 52, 0.28);
 }
 
-/* Botón 'Especiales' -> Naranja Óxido */
 .btn-filter:nth-child(4).active {
     background: #d96b27;
     color: var(--blanco);
@@ -384,7 +376,6 @@ body {
 
 .card[data-categoria="compostaje"] {
     border-left-color: #8b5e34;
-    /* Tono Tierra */
 }
 
 .card[data-categoria="especiales"] {
@@ -499,9 +490,7 @@ body {
 
 .badge-compostaje {
     background: #fdf6ee;
-    /* Fondo arena suave */
     color: #8b5e34;
-    /* Texto tierra orgánico */
 }
 
 .badge-especiales {
@@ -573,6 +562,7 @@ body {
     transition: color 0.2s;
     display: inline-flex;
     align-items: center;
+    gap: 8px;
 }
 
 .geo-link i {
@@ -680,7 +670,7 @@ body {
 }
 
 /* =========================================================================
-   6.2 BOTÓN "VER MÁS" TEXTOS LARGOS (Efecto BUPLY)
+   6.2 BOTÓN "VER MÁS" TEXTOS LARGOS
    ========================================================================= */
 .btn-ver-mas-materiales {
     background: none;
@@ -875,12 +865,10 @@ body {
     margin: 0 0 25px 0;
 }
 
-/* Botón Cafecito del Footer más amplio (Touch Targets) */
 .btn-cafecito {
     background: #ff813f;
     color: var(--blanco);
     padding: 16px 32px;
-    /* Aumentamos de 14px a 16px arriba y abajo */
     border-radius: 50px;
     text-decoration: none;
     font-weight: 700;
@@ -897,15 +885,23 @@ body {
 
 .footer-copy {
     font-size: 0.8rem;
-    opacity: 0.4;
+    opacity: 0.55;
     margin-top: 45px;
+}
+
+.footer-credit-link {
+    color: #b7e4c7;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.footer-credit-link:hover {
+    text-decoration: underline;
 }
 
 /* =========================================================================
    9. BARRA FIJA Y DISCRETA DE INSTALACIÓN PWA + BADGE INSTALADA
    ========================================================================= */
-
-/* Badge cuando la app ya está instalada */
 .badge-instalada {
     background: #1b4332;
     color: #d8f3dc;
@@ -920,10 +916,8 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     margin: 6px auto 0 auto;
-    /* Centrado automático horizontal */
     width: fit-content;
     align-self: center;
-    /* Fuerza el centrado dentro del flexbox */
 }
 
 .badge-instalada i {
@@ -931,7 +925,6 @@ body {
     font-size: 0.85rem;
 }
 
-/* Barra fija de instalación (no flotante invasiva) */
 .install-bar-fixed {
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(12px);
@@ -1019,7 +1012,6 @@ body {
     color: #334155;
 }
 
-/* Modal o tarjeta iOS para Safari */
 .banner-ios {
     border-left: 5px solid #007aff;
 }
@@ -1078,7 +1070,7 @@ body {
 }
 
 /* =========================================================================
-   10. AJUSTES RESPONSIVOS GENERALES (Con Simplificación Visual para Celulares)
+   10. AJUSTES RESPONSIVOS GENERALES
    ========================================================================= */
 @media (max-width: 600px) {
     body {
@@ -1089,7 +1081,6 @@ body {
         gap: 20px;
     }
 
-    /* Grilla 2x2 simétrica y compacta para filtros en celular */
     .filter-buttons {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -1133,26 +1124,20 @@ body {
         height: 320px;
     }
 
-    /* Simplificamos la caja Intro */
     .intro-box {
         padding: 15px 18px;
-        /* Menos espacio adentro */
         gap: 10px;
-        /* Menos espacio entre preguntas */
         margin-bottom: 15px;
-        /* Menos espacio abajo */
     }
 
     .intro-item p {
         font-size: 0.9rem;
-        /* Letra un poquito más chica */
     }
 
     .intro-icon {
         font-size: 1.1rem;
     }
 
-    /* Reducimos el tamaño de la caja de novedades */
     .suscripcion-fija-box {
         padding: 12px 15px;
         margin-bottom: 15px;
@@ -1174,7 +1159,7 @@ body {
 }
 
 /* =========================================================================
-   11. SECCIÓN DE NOVEDADES (LAYOUT 2 COLUMNAS Y SLIDER PREMIUM)
+   11. SECCIÓN DE NOVEDADES
    ========================================================================= */
 .novedades-section {
     margin-bottom: 35px;
@@ -1219,7 +1204,6 @@ body {
     display: none;
 }
 
-/* Layout 2 columnas para el Slider */
 .slide-item {
     flex: 0 0 100%;
     scroll-snap-align: start;
@@ -1264,7 +1248,6 @@ body {
     display: block;
 }
 
-/* Caja de Datos de Contacto */
 .novedades-contactos-box {
     display: flex;
     flex-direction: column;
@@ -1315,7 +1298,6 @@ body {
     color: #ea4335;
 }
 
-/* Botón Descartar */
 .novedades-acciones {
     display: flex;
     align-items: center;
@@ -1338,7 +1320,6 @@ body {
     color: #334155;
 }
 
-/* Controles e Indicadores del Slider */
 .slider-btn {
     position: absolute;
     top: 50%;
@@ -1404,7 +1385,6 @@ body {
     border-radius: 4px;
 }
 
-/* Adaptación Mobile Novedades */
 @media (max-width: 650px) {
     .slide-item {
         flex-direction: column-reverse;
@@ -1521,7 +1501,6 @@ body {
     color: #334155;
 }
 
-/* Botón destacado para la Guía de Compost */
 .btn-descarga-guia {
     display: inline-flex;
     align-items: center;
@@ -1629,7 +1608,6 @@ body {
     margin-right: 4px;
 }
 
-/* Botón y contenedor desplegable para la guía de pilas */
 .btn-desplegar-pilas {
     background: rgba(217, 107, 39, 0.08);
     color: #b45309;
@@ -1710,7 +1688,6 @@ body {
   color: #78350f;
 }
 
-/* Vista Próximamente (Cero Basura) */
 .proximamente-card {
   background: #ffffff;
   border-radius: 20px;
@@ -1781,7 +1758,6 @@ body {
 /* =========================================================================
    ESTILO DEL BOTÓN "GUÍAS" (5to filtro)
    ========================================================================= */
-/* Toque sutil en reposo para que invite a hacer clic */
 .btn-filter:nth-child(5) {
   border-color: rgba(14, 116, 144, 0.25);
   color: #0e7490;
@@ -1791,7 +1767,6 @@ body {
   color: #0e7490;
 }
 
-/* Color activo al seleccionarlo */
 .btn-filter:nth-child(5).active {
   background: #0e7490;
   color: #ffffff;
@@ -2039,7 +2014,6 @@ body {
   padding: 0 4px;
 }
 
-/* Diseño iPhone / Safari */
 .install-bar-fixed.banner-ios {
   border-left-color: #007aff;
 }
@@ -2096,7 +2070,6 @@ body {
   cursor: pointer;
 }
 
-/* Ajustes responsivos finos para celular */
 @media (max-width: 600px) {
   .header-text-wrapper {
     align-items: center;
@@ -2132,7 +2105,6 @@ body {
     box-sizing: border-box;
   }
 
-  /* El 5to botón (Guías) ocupa todo el ancho abajo de la grilla 2x2 */
   .btn-filter:nth-child(5) {
     grid-column: 1 / -1;
   }
@@ -2176,7 +2148,6 @@ body {
   box-shadow: 0 4px 12px rgba(27, 67, 50, 0.14);
 }
 
-/* Modal Overlay */
 .cf-modal-overlay {
   position: fixed;
   inset: 0;
@@ -2264,7 +2235,6 @@ body {
   font-weight: 500;
 }
 
-/* Grilla 3x2 en PC */
 .cf-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2339,7 +2309,6 @@ body {
   color: #4a5568;
 }
 
-/* Responsive móvil */
 @media (max-width: 768px) {
   .cf-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2397,4 +2366,89 @@ body {
   .cf-item p {
     text-align: left;
   }
+}
+
+/* =========================================================================
+   TARJETA DE EMPRENDIMIENTOS (ESTILO FICHA CON LOGO Y DESCRIPCIÓN)
+   ========================================================================= */
+.card-emprendimiento {
+  padding: 20px;
+  gap: 14px;
+  border-left-color: #8b5e34;
+}
+
+.emp-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.emp-logo-box {
+  width: 76px;
+  height: 76px;
+  min-width: 76px;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 6px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.emp-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.emp-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.emp-header-info h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--verde-oscuro);
+  line-height: 1.2;
+}
+
+.emp-barrio {
+  margin: 2px 0 0 0;
+  font-size: 0.86rem;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.emp-barrio i {
+  color: var(--verde-acentuado);
+}
+
+.emp-card-desc {
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid #8b5e34;
+}
+
+.emp-card-desc p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: #334155;
+}
+
+.emp-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
 }
